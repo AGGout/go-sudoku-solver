@@ -1,7 +1,7 @@
 package sudoku
 
 import (
-	"errors"
+	"fmt"
 	"github.com/aggout/sudoku-solver/backtracking"
 	"github.com/aggout/sudoku-solver/models"
 )
@@ -44,19 +44,19 @@ func (s *Solver) Solve(original [][]int, recordSteps bool) ([][]int, []models.Su
 	return grid, steps, nil
 }
 
-// validate validates that the grid is a valid 9x9 Sudoku grid
+// validate validates that the grid is a valid Sudoku grid
 func validate(grid [][]int) error {
 	if grid == nil || len(grid) != size {
-		return errors.New("grid must be 9x9")
+		return fmt.Errorf("grid must be %dx%d", size, size)
 	}
 	for r := 0; r < size; r++ {
 		if grid[r] == nil || len(grid[r]) != size {
-			return errors.New("grid must be 9x9")
+			return fmt.Errorf("grid must be %dx%d", size, size)
 		}
 		for c := 0; c < size; c++ {
 			v := grid[r][c]
 			if v < 0 || v > size {
-				return errors.New("cell values must be 0..9")
+				return fmt.Errorf("cell values must be 0..%d", size)
 			}
 		}
 	}

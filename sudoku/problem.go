@@ -43,7 +43,7 @@ func (p *Problem) FindNextPosition(state [][]int) (Position, bool) {
 	return Position{}, false
 }
 
-// GetCandidates returns all possible numbers (1-9) to try
+// GetCandidates returns all possible numbers to try (1 to size)
 func (p *Problem) GetCandidates(state [][]int, position Position) []int {
 	candidates := make([]int, size)
 	for i := 0; i < size; i++ {
