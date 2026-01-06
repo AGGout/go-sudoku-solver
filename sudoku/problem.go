@@ -3,8 +3,9 @@ package sudoku
 import "github.com/aggout/sudoku-solver/models"
 
 const (
-	size  = 9
-	empty = 0
+	size     = 9
+	boxSize  = 3 // 3x3 box size (sqrt of size)
+	empty    = 0
 )
 
 // Position represents a position (row, column) in the grid
@@ -44,8 +45,8 @@ func (p *Problem) FindNextPosition(state [][]int) (Position, bool) {
 
 // GetCandidates returns all possible numbers (1-9) to try
 func (p *Problem) GetCandidates(state [][]int, position Position) []int {
-	candidates := make([]int, 9)
-	for i := 0; i < 9; i++ {
+	candidates := make([]int, size)
+	for i := 0; i < size; i++ {
 		candidates[i] = i + 1
 	}
 	return candidates
@@ -55,7 +56,7 @@ func (p *Problem) GetCandidates(state [][]int, position Position) []int {
 func (p *Problem) IsValid(state [][]int, position Position, value int) bool {
 	return !p.usedInRow(state, position.Row, value) &&
 		!p.usedInCol(state, position.Col, value) &&
-		!p.usedInBox(state, position.Row-position.Row%3, position.Col-position.Col%3, value)
+		!p.usedInBox(state, position.Row-position.Row%boxSize, position.Col-position.Col%boxSize, value)
 }
 
 // Place places a value at the given position
@@ -113,8 +114,8 @@ func (p *Problem) usedInCol(grid [][]int, col, num int) bool {
 }
 
 func (p *Problem) usedInBox(grid [][]int, boxRow, boxCol, num int) bool {
-	for r := 0; r < 3; r++ {
-		for c := 0; c < 3; c++ {
+	for r := 0; r < boxSize; r++ {
+		for c := 0; c < boxSize; c++ {
 			if grid[boxRow+r][boxCol+c] == num {
 				return true
 			}

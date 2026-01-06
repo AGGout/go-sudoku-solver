@@ -55,7 +55,7 @@ func validate(grid [][]int) error {
 		}
 		for c := 0; c < size; c++ {
 			v := grid[r][c]
-			if v < 0 || v > 9 {
+			if v < 0 || v > size {
 				return errors.New("cell values must be 0..9")
 			}
 		}
