@@ -21,12 +21,16 @@ func NewProblem(steps *[]models.SudokuStep) *Problem {
 	return &Problem{steps: steps}
 }
 
-func (p *Problem) IsComplete(state [][]int) bool {
-	_, found := p.FindNextPosition(state)
+func (p *Problem) Reject(state [][]int) bool {
+	return false
+}
+
+func (p *Problem) Accept(state [][]int) bool {
+	_, found := p.First(state)
 	return !found
 }
 
-func (p *Problem) FindNextPosition(state [][]int) (Position, bool) {
+func (p *Problem) First(state [][]int) (Position, bool) {
 	for r := 0; r < size; r++ {
 		for c := 0; c < size; c++ {
 			if state[r][c] == empty {
@@ -37,7 +41,7 @@ func (p *Problem) FindNextPosition(state [][]int) (Position, bool) {
 	return Position{}, false
 }
 
-func (p *Problem) GetCandidates(state [][]int, position Position) []int {
+func (p *Problem) Candidates(state [][]int, position Position) []int {
 	candidates := make([]int, size)
 	for i := 0; i < size; i++ {
 		candidates[i] = i + 1
