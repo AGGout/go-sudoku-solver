@@ -7,7 +7,6 @@ import (
 )
 
 func TestSudokuSolver(t *testing.T) {
-	// Example Sudoku puzzle
 	puzzle := [][]int{
 		{5, 3, 0, 0, 7, 0, 0, 0, 0},
 		{6, 0, 0, 1, 9, 5, 0, 0, 0},
@@ -35,7 +34,6 @@ func TestSudokuSolver(t *testing.T) {
 		t.Fatal("Expected steps to be recorded")
 	}
 
-	// Verify first row is correct
 	expected := []int{5, 3, 4, 6, 7, 8, 9, 1, 2}
 	for i, v := range expected {
 		if solution[0][i] != v {

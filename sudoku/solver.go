@@ -6,21 +6,16 @@ import (
 	"github.com/aggout/sudoku-solver/models"
 )
 
-// Solver is the high-level Sudoku solver service
 type Solver struct {
 	solver *backtracking.Solver[[][]int, Position, int]
 }
 
-// NewSolver creates a new Sudoku solver
 func NewSolver() *Solver {
 	return &Solver{
 		solver: backtracking.NewSolver[[][]int, Position, int](),
 	}
 }
 
-// Solve solves a Sudoku puzzle.
-// Does NOT mutate the input grid.
-// Returns the solved grid and steps, or an error if the puzzle is invalid or unsolvable.
 func (s *Solver) Solve(original [][]int, recordSteps bool) ([][]int, []models.SudokuStep, error) {
 	if err := validate(original); err != nil {
 		return nil, nil, err
@@ -38,13 +33,12 @@ func (s *Solver) Solve(original [][]int, recordSteps bool) ([][]int, []models.Su
 
 	solved := s.solver.Solve(grid, problem)
 	if !solved {
-		return nil, steps, nil // unsolvable but valid
+		return nil, steps, nil
 	}
 
 	return grid, steps, nil
 }
 
-// validate validates that the grid is a valid Sudoku grid
 func validate(grid [][]int) error {
 	if grid == nil || len(grid) != size {
 		return fmt.Errorf("grid must be %dx%d", size, size)
@@ -63,7 +57,6 @@ func validate(grid [][]int) error {
 	return nil
 }
 
-// deepCopy creates a deep copy of a 2D int slice
 func deepCopy(original [][]int) [][]int {
 	copy := make([][]int, size)
 	for i := 0; i < size; i++ {
